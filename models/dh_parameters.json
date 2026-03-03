@@ -1,0 +1,164 @@
+{
+  "dh_parameters": {
+    "robot": "FANUC R-30iB",
+    "payload_capacity_kg": 210,
+    "reach_mm": 1700,
+    "joints": [
+      {
+        "id": 1,
+        "name": "J1 - Base Rotation",
+        "type": "revolute",
+        "axis": "z",
+        "dh_params": {
+          "a_mm": 0,
+          "d_mm": 330,
+          "alpha_rad": 0,
+          "theta_offset_deg": 0
+        },
+        "limits": {
+          "min_deg": -180,
+          "max_deg": 180,
+          "max_velocity_deg_s": 200,
+          "max_accel_deg_s2": 1000
+        }
+      },
+      {
+        "id": 2,
+        "name": "J2 - Shoulder",
+        "type": "revolute",
+        "axis": "y",
+        "dh_params": {
+          "a_mm": 600,
+          "d_mm": 0,
+          "alpha_rad": 1.5708,
+          "theta_offset_deg": 0
+        },
+        "limits": {
+          "min_deg": -125,
+          "max_deg": 125,
+          "max_velocity_deg_s": 200,
+          "max_accel_deg_s2": 1000
+        }
+      },
+      {
+        "id": 3,
+        "name": "J3 - Elbow",
+        "type": "revolute",
+        "axis": "y",
+        "dh_params": {
+          "a_mm": 475,
+          "d_mm": 0,
+          "alpha_rad": 0,
+          "theta_offset_deg": 0
+        },
+        "limits": {
+          "min_deg": -180,
+          "max_deg": 65,
+          "max_velocity_deg_s": 250,
+          "max_accel_deg_s2": 1200
+        }
+      },
+      {
+        "id": 4,
+        "name": "J4 - Wrist 1",
+        "type": "revolute",
+        "axis": "z",
+        "dh_params": {
+          "a_mm": 0,
+          "d_mm": 470,
+          "alpha_rad": 1.5708,
+          "theta_offset_deg": 0
+        },
+        "limits": {
+          "min_deg": -180,
+          "max_deg": 180,
+          "max_velocity_deg_s": 350,
+          "max_accel_deg_s2": 2000
+        }
+      },
+      {
+        "id": 5,
+        "name": "J5 - Wrist 2",
+        "type": "revolute",
+        "axis": "y",
+        "dh_params": {
+          "a_mm": 0,
+          "d_mm": 0,
+          "alpha_rad": -1.5708,
+          "theta_offset_deg": 0
+        },
+        "limits": {
+          "min_deg": -120,
+          "max_deg": 120,
+          "max_velocity_deg_s": 350,
+          "max_accel_deg_s2": 2000
+        }
+      },
+      {
+        "id": 6,
+        "name": "J6 - Wrist 3",
+        "type": "revolute",
+        "axis": "z",
+        "dh_parameters": {
+          "a_mm": 0,
+          "d_mm": 100,
+          "alpha_rad": 0,
+          "theta_offset_deg": 0
+        },
+        "limits": {
+          "min_deg": -360,
+          "max_deg": 360,
+          "max_velocity_deg_s": 500,
+          "max_accel_deg_s2": 3000
+        }
+      }
+    ],
+    "collision_volumes": [
+      {
+        "link": "base",
+        "type": "box",
+        "position_mm": [0, 0, 165],
+        "dimensions_mm": [400, 400, 330]
+      },
+      {
+        "link": "link1",
+        "type": "cylinder",
+        "position_mm": [0, 0, 330],
+        "radius_mm": 120,
+        "height_mm": 100
+      },
+      {
+        "link": "link2",
+        "type": "capsule",
+        "position_mm": [300, 0, 330],
+        "radius_mm": 80,
+        "length_mm": 600
+      },
+      {
+        "link": "link3",
+        "type": "capsule",
+        "position_mm": [600, 0, 330],
+        "radius_mm": 70,
+        "length_mm": 475
+      },
+      {
+        "link": "link4",
+        "type": "box",
+        "position_mm": [900, 0, 600],
+        "dimensions_mm": [150, 150, 470]
+      },
+      {
+        "link": "link5",
+        "type": "sphere",
+        "position_mm": [900, 0, 800],
+        "radius_mm": 60
+      },
+      {
+        "link": "tcp",
+        "type": "sphere",
+        "position_mm": [900, 0, 900],
+        "radius_mm": 40
+      }
+    ]
+  }
+}

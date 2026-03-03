@@ -1,0 +1,70 @@
+version: "3.9"
+
+services:
+  # FANUC Ellis HTTP API (mock for development)
+  ellis:
+    image: alpine:latest
+    container_name: fanuc-ellis
+    ports:
+      - "8080:8080"
+    command: sh -c "echo 'Ellis API would run here' && sleep infinity"
+    networks:
+      - roboviz-net
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:8080/status"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # RoboViz Backend (Go)
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: roboviz-backend
+    ports:
+      - "3000:3000"
+    environment:
+      - ROBOT_IP=192.168.1.100  # Real robot IP in production
+      - ELLIS_URL=http://ellis:8080
+      - BIND_ADDR=0.0.0.0:3000
+    depends_on:
+      ellis:
+        condition: service_healthy
+    networks:
+      - roboviz-net
+    volumes:
+      - ./models:/app/models  # Mount DH parameters, meshes
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  # RoboViz Frontend (Node.js dev server or static)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: roboviz-frontend
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:3000
+      - VITE_WS_URL=ws://localhost:3000
+    depends_on:
+      - backend
+    networks:
+      - roboviz-net
+    volumes:
+      - ./frontend/src:/app/src
+      - ./frontend/public:/app/public
+    command: npm run dev
+
+volumes:
+  models:
+    driver: local
+
+networks:
+  roboviz-net:
+    driver: bridge

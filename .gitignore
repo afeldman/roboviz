@@ -1,0 +1,54 @@
+# Go
+*.o
+*.a
+*.so
+.DS_Store
+__debug_bin
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+/dist
+/build
+
+# Binaries
+bin/
+/cmd/*/roboviz
+
+# Dependencies
+vendor/
+go.sum
+
+# Frontend
+node_modules/
+dist/
+.vuepress/dist
+npm-debug.log
+yarn-error.log
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.env
+.env.local
+
+# Docker
+.dockerignore
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing
+*.out
+*.test
+coverage.txt
+coverage.html
+
+# Logs
+*.log
+logs/
